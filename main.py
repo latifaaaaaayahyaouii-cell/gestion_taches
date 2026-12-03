@@ -1,4 +1,4 @@
-saisir le nombre des taches
+#saisir le nombre des taches
 def saisir_N():
     n = int(input("donner le nombre des tâches"))
     while not(n > 0):
@@ -18,7 +18,9 @@ def ajouter_tache(ch):
     ch += f"la NOTE N°{num} est : {titre}\n"
     print("Tâche ajoutée avec succès.")
     return ch
-
+#etat d'une tache
+TERMINEE = " [Terminée]"
+A_FAIRE = " [À faire]"
 # afficher une tache 
 def afficher(ch):
     print("\n--- LISTE DES TACHES ---")
@@ -32,6 +34,42 @@ def rechercher(ch):
         print(f"la Note N ° {note} existe")
     else:
         print(f"la Note N ° {note} n'existe pas")
+# modifier une tache
+def modifier_tache(ch):
+    num = input("donner le N° de la tâche à modifier : ")
+    lignes = ch.split("\n")
+    if num.isdigit() and int(num) < len(lignes) - 1:
+        num = int(num)
+        titre = input("Nouveau titre : ")
+        nouvelle = f"la NOTE N°{num} est : {titre}"
+        if TERMINEE in lignes[num]:      # on garde l'état de la tâche
+            nouvelle += TERMINEE
+        lignes[num] = nouvelle
+        ch = "\n".join(lignes)
+        print("Tâche modifiée avec succès.")
+    else:
+        print("Cette tâche n'existe pas.")
+    return ch
+# supprimer une tache 
+def supprimer_tache(ch):
+    num = input("donner le N° de la tâche à supprimer : ")
+    lignes = ch.split("\n")[:-1]
+    if num.isdigit() and int(num) < len(lignes):
+        num = int(num)
+        confirm = input(f"Supprimer la tâche N°{num} ? (o/n) : ").lower()
+        if confirm == "o":
+            ch = ""
+            j = 0
+            for i in range(len(lignes)):
+                if i != num:
+                    ch += f"la NOTE N°{j} est : " + lignes[i].split(" est : ", 1)[1] + "\n"
+                    j += 1
+            print("Tâche supprimée avec succès.")
+        else:
+            print("Suppression annulée.")
+    else:
+        print("Cette tâche n'existe pas.")
+    return ch
 # GESTION DES TACHES ET DES COMMANDES
 def service(ch):
     while True :
@@ -40,6 +78,8 @@ def service(ch):
         print("1. Ajouter une tache")
         print("2. Afficher ")
         print("3. Rechercher")
+        print("4. Modifier une tache")
+        print("5. Supprimer une tache")
 
         choix= int(input("taper votre choix."))
    
@@ -52,6 +92,10 @@ def service(ch):
             afficher(ch)   
         elif choix == 3:
             rechercher(ch)
+        elif choix == 4:
+            ch = modifier_tache(ch)
+        elif choix == 5:
+            ch = supprimer_tache(ch)
         else:
             print("Choix invalide !")
        
