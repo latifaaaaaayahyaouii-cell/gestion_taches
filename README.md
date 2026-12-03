@@ -1,5 +1,5 @@
 ## le titre du projet
-- Application de gestion des taches quotidiennes
+- Gestion des NOTES
 
 ## Description
 Application Python simple permettant de gérer les tâches quotidiennes.
